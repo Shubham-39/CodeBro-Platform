@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Bro's Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo.jpg" type="image/x-icon">
+    
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">CodeBro's<span> Platform</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#grades">Grades</a></li>
+                    <li><a href="#assignments">Assignments</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-menu">
+                <a href="login.html" class="btn login-btn">Login</a>
+                <a href="register.html" class="btn signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to Your Learning Journey</h1>
+            <p>Access your courses, track your progress, submit assignments, and connect with instructors all in one place.</p>
+            <a href="#courses" class="btn btn-primary">Browse Courses</a>
+            <a href="#dashboard" class="btn">Go to Dashboard</a>
+        </div>
+    </section>
+    
+    <!-- Course Catalog Section -->
+    <section id="courses" class="section">
+        <div class="container">
+            <h2 class="section-title">Online Course Catalog</h2>
+            
+            <div class="course-catalog">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="course-content">
+                        <h3 class="course-title">Introduction to Web Development</h3>
+                        <p class="course-instructor">Dr. Michael Chen</p>
+                        <p class="course-description">Learn HTML, CSS, and JavaScript fundamentals to build your first website.</p>
+                        <div class="course-meta">
+                            <span class="course-price">₹5599.00</span>
+                            <span class="course-rating">★★★★☆ (124)</span>
+                        </div>
+                        <a href="courseenrollment-1.html"><button class="btn btn-secondary enroll-btn" data-course="digital-marketing">Enroll Now</button></a>
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="course-content">
+                        <h3 class="course-title">Data Science Fundamentals</h3>
+                        <p class="course-instructor">Prof. Lisa Rodriguez</p>
+                        <p class="course-description">Introduction to data analysis, visualization, and machine learning concepts.</p>
+                        <div class="course-meta">
+                            <span class="course-price">₹2490.00</span>
+                            <span class="course-rating">★★★★★ (87)</span>
+                        </div>
+                        <a href="courseenrollment-2.html"><button class="btn btn-secondary enroll-btn" data-course="digital-marketing">Enroll Now</button></a>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="course-content">
+                        <h3 class="course-title">Digital Marketing Mastery</h3>
+                        <p class="course-instructor">Prof. James Wilson</p>
+                        <p class="course-description">Learn SEO, social media marketing, and content strategy for business growth.</p>
+                        <div class="course-meta">
+                            <span class="course-price">₹2999.00</span>
+                            <span class="course-rating">★★★★☆ (156)</span>
+                        </div>
+                        <a href="courseenrollment-3.html"><button class="btn btn-secondary enroll-btn" data-course="digital-marketing">Enroll Now</button></a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-book-open"></i> My Courses</a></li>
+                        <li><a href="#assignments"><i class="fas fa-tasks"></i> Assignments</a></li>
+                        <li><a href="#grades"><i class="fas fa-chart-bar"></i> Grades</a></li>
+                        <!-- <li><a href="#"><i class="fas fa-calendar-alt"></i> Calendar</a></li> -->
+                        <li><a href="#"><i class="fas fa-comments"></i> Discussions</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- Main Content -->
+                <main class="main-content">
+                    <div class="welcome-message">
+                        <h2>Welcome Back, User</h2>
+                        <p>Here's what's happening with your courses today.</p>
+                    </div>
+                    
+                    <div class="progress-cards">
+                        <div class="progress-card">
+                            <h3>Courses in Progress</h3>
+                            <p class="number">3</p>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Assignments Due</h3>
+                            <p class="number">2</p>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Courses Completed</h3>
+                            <p class="number">5</p>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Current GPA</h3>
+                            <p class="number">3.8</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Recent Activity</h3>
+                    <div class="activity-feed">
+                        <div class="activity-item">
+                            <p><strong>Introduction to Web Development</strong> - New assignment posted: "CSS Layout Project"</p>
+                            <small>2 hours ago</small>
+                        </div>
+                        <div class="activity-item">
+                            <p><strong>Data Science Fundamentals</strong> - Grade received: 95/100 on "Python Basics Quiz"</p>
+                            <small>1 day ago</small>
+                        </div>
+                        <div class="activity-item">
+                            <p><strong>Digital Marketing Mastery</strong> - New module available: "Social Media Advertising"</p>
+                            <small>2 days ago</small>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Assignments Section -->
+    <section id="assignments" class="section">
+        <div class="container">
+            <h2 class="section-title">Assignment Submission Portal</h2>
+            
+            <div class="main-content">
+                <div class="assignment-list">
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>CSS Layout Project</h4>
+                            <p>Introduction to Web Development - Due: May 15, 2023</p>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="assignment-due">Due in 3 days</span>
+                            <a href="assignment.html"><button class="btn btn-primary">Submit Assignment</button></a>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Data Analysis Report</h4>
+                            <p>Data Science Fundamentals - Due: May 20, 2023</p>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="assignment-due">Due in 8 days</span>
+                            <a href="assignment.html"><button class="btn btn-primary">Submit Assignment</button></a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Social Media Campaign</h4>
+                            <p>Digital Marketing Mastery - Submitted: May 5, 2023</p>
+                        </div>
+                        <div class="assignment-status">
+                            <span class="assignment-submitted">Submitted</span>
+                            <span class="grade-A">Grade: A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gradebook Section -->
+    <section id="grades" class="section">
+        <div class="container">
+            <h2 class="section-title">Gradebook</h2>
+            
+            <div class="main-content">
+                <div class="gradebook-filters">
+                    <select class="form-control">
+                        <option>All Courses</option>
+                        <option>Introduction to Web Development</option>
+                        <option>Data Science Fundamentals</option>
+                        <option>Digital Marketing Mastery</option>
+                    </select>
+                </div>
+                
+                <table class="gradebook-table">
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Course</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HTML Basics Quiz</td>
+                            <td>Introduction to Web Development</td>
+                            <td>Apr 10, 2023</td>
+                            <td>Graded</td>
+                            <td class="grade-A">A (95%)</td>
+                        </tr>
+                        <tr>
+                            <td>CSS Layout Project</td>
+                            <td>Introduction to Web Development</td>
+                            <td>May 15, 2023</td>
+                            <td>Pending</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Python Basics Quiz</td>
+                            <td>Data Science Fundamentals</td>
+                            <td>May 1, 2023</td>
+                            <td>Graded</td>
+                            <td class="grade-A">A (95%)</td>
+                        </tr>
+                        <tr>
+                            <td>Data Analysis Report</td>
+                            <td>Data Science Fundamentals</td>
+                            <td>May 20, 2023</td>
+                            <td>Not Submitted</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Social Media Campaign</td>
+                            <td>Digital Marketing Mastery</td>
+                            <td>May 5, 2023</td>
+                            <td>Graded</td>
+                            <td class="grade-A">A (92%)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Quiz Section -->
+    <section id="quiz" class="section" style="display: none;">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2>Python Basics Quiz</h2>
+                    <p>Data Science Fundamentals</p>
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quizProgress"></div>
+                    </div>
+                    <p>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span></p>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>What is the correct way to create a function in Python?</h3>
+                    <ul class="quiz-options">
+                        <li class="quiz-option">function myFunction():</li>
+                        <li class="quiz-option">def myFunction():</li>
+                        <li class="quiz-option">create myFunction():</li>
+                        <li class="quiz-option">new function myFunction():</li>
+                    </ul>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="btn" id="prevQuestionBtn" disabled>Previous</button>
+                    <button class="btn btn-primary" id="nextQuestionBtn">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>EduConnect</h3>
+                    <p>Empowering learners through innovative education technology since 2015.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#grades">Grades</a></li>
+                        <li><a href="#assignments">Assignments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">System Requirements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 EduConnect LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Assignment Submission Modal -->
+    <div class="modal" id="assignmentModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Submit Assignment</h2>
+            <form id="assignmentForm">
+                <div class="form-group">
+                    <label for="assignmentTitle">Assignment Title</label>
+                    <input type="text" id="assignmentTitle" value="CSS Layout Project" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentCourse">Course</label>
+                    <input type="text" id="assignmentCourse" value="Introduction to Web Development" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentFile">Upload File</label>
+                    <input type="file" id="assignmentFile">
+                </div>
+                <div class="form-group">
+                    <label for="assignmentNotes">Additional Notes</label>
+                    <textarea id="assignmentNotes" placeholder="Any additional information for your instructor..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Assignment</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Course Enrollment Modal -->
+    <div class="modal" id="enrollmentModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Enroll in Course</h2>
+            <form id="enrollmentForm">
+                <div class="form-group">
+                    <label for="enrollmentCourse">Course</label>
+                    <input type="text" id="enrollmentCourse" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="enrollmentName">Full Name</label>
+                    <input type="text" id="enrollmentName" value="Sarah Johnson" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="enrollmentEmail">Email</label>
+                    <input type="email" id="enrollmentEmail" value="sarah.johnson@example.com" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="enrollmentPayment">Payment Method</label>
+                    <select id="enrollmentPayment">
+                        <option>Credit Card</option>
+                        <option>PayPal</option>
+                        <option>Bank Transfer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Complete Enrollment</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainMenu').classList.toggle('show');
+        });
+        
+        // Assignment Submission Modal
+        const submitAssignmentBtn = document.getElementById('submitAssignmentBtn');
+        const assignmentModal = document.getElementById('assignmentModal');
+        const closeAssignmentModal = assignmentModal.querySelector('.close-modal');
+        
+        submitAssignmentBtn.addEventListener('click', function() {
+            assignmentModal.style.display = 'flex';
+        });
+        
+        closeAssignmentModal.addEventListener('click', function() {
+            assignmentModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(event) {
+            if (event.target === assignmentModal) {
+                assignmentModal.style.display = 'none';
+            }
+            if (event.target === enrollmentModal) {
+                enrollmentModal.style.display = 'none';
+            }
+        });
+        
+        // Course Enrollment
+        const enrollBtns = document.querySelectorAll('.enroll-btn');
+        const enrollmentModal = document.getElementById('enrollmentModal');
+        const closeEnrollmentModal = enrollmentModal.querySelector('.close-modal');
+        const enrollmentCourse = document.getElementById('enrollmentCourse');
+        
+        enrollBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const course = this.getAttribute('data-course');
+                let courseName = '';
+                
+                switch(course) {
+                    case 'web-dev':
+                        courseName = 'Introduction to Web Development';
+                        break;
+                    case 'data-science':
+                        courseName = 'Data Science Fundamentals';
+                        break;
+                    case 'digital-marketing':
+                        courseName = 'Digital Marketing Mastery';
+                        break;
+                }
+                
+                enrollmentCourse.value = courseName;
+                enrollmentModal.style.display = 'flex';
+            });
+        });
+        
+        closeEnrollmentModal.addEventListener('click', function() {
+            enrollmentModal.style.display = 'none';
+        });
+        
+        // Quiz Functionality
+        const quizSection = document.getElementById('quiz');
+        const quizProgress = document.getElementById('quizProgress')

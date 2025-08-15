@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | EduConnect LMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="logo.jpeg" type="image/x-icon">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --danger-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .signup-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .signup-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .signup-hero img {
+            width: 200px;
+            margin-bottom: 2rem;
+        }
+        
+        .signup-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .signup-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+        
+        .signup-benefits {
+            text-align: left;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .signup-benefits h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-item i {
+            margin-right: 10px;
+            color: white;
+            margin-top: 3px;
+        }
+        
+        .signup-form-container {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .signup-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .signup-header h2 {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .signup-header p {
+            color: #666;
+        }
+        
+        .signup-form {
+            width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 40px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .name-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-google {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-google:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .btn-google i {
+            margin-right: 10px;
+            color: #db4437;
+            font-size: 1.2rem;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .divider::before {
+            margin-right: 1rem;
+        }
+        
+        .divider::after {
+            margin-left: 1rem;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .terms-agreement {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .terms-agreement a {
+            color: var(--primary-color);
+            text-decoration: none;
+
+        }
+        
+        .terms-agreement a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Password Strength Indicator */
+        .password-strength {
+            margin-top: 0.5rem;
+            height: 5px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .strength-weak {
+            background-color: var(--danger-color);
+            width: 33%;
+        }
+        
+        .strength-medium {
+            background-color: var(--warning-color);
+            width: 66%;
+        }
+        
+        .strength-strong {
+            background-color: var(--secondary-color);
+            width: 100%;
+        }
+        
+        .strength-text {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+        .lock{
+            position: absolute;
+            top: 30%;
+        }
+        
+        /* Show/Hide Password */
+        .password-hide {
+            position: absolute;
+            right: 40px;
+            bottom: 70%;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .signup-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .signup-hero {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .signup-form-container {
+                padding: 2rem;
+            }
+            
+            .name-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Error Messages */
+        .error-message {
+            color: var(--danger-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .input-group.error input {
+            border-color: var(--danger-color);
+        }
+        
+        .input-group.error i {
+            color: var(--danger-color);
+        }
+        
+        .input-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Hero Section -->
+        <div class="signup-hero">
+            <h1>Join Our Learning Community</h1>
+            <p>Create your account to access hundreds of courses and start your learning journey today.</p>
+            
+            <div class="signup-benefits">
+                <h3>Why join us?</h3>
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Access to all courses and learning materials</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Track your progress and earn certificates</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Learn at your own pace, anytime, anywhere</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Join a community of passionate learners</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sign Up Form -->
+        <div class="signup-form-container">
+            <div class="signup-header">
+                <h2>Create Your Account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+            
+            <form class="signup-form" id="signupForm">
+                <!-- Name Fields -->
+                <div class="name-fields">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <div class="input-group" id="firstNameGroup">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstName" placeholder="First name" required>
+                            <div class="error-message" id="firstNameError">Please enter your first name</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <div class="input-group" id="lastNameGroup">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastName" placeholder="Last name" required>
+                            <div class="error-message" id="lastNameError">Please enter your last name</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Email Input -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-group" id="emailGroup">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter your email address" required>
+                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                    </div>
+                </div>
+                
+                <!-- Password Input -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group" id="passwordGroup">
+                        <div class="lock">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input type="password" id="password" placeholder="Create a password" required>
+                        <div class="password-hide">
+                            <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                        </div>
+                        
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Password strength</div>
+                        <div class="error-message" id="passwordError">Password must be at least 8 characters</div>
+                    </div>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-group" id="confirmPasswordGroup">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                        <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                    </div>
+                </div>
+                
+                <!-- Terms Agreement -->
+                <div class="form-group">
+                    <div class="terms-agreement">
+                        <input type="checkbox" id="terms"  required >
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                
+                <!-- Login Link -->
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Log in here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Form Validation
+        const signupForm = document.getElementById('signupForm');
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const togglePassword = document.getElementById('togglePassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        
+        // Validate Email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+        
+        // Validate Password Strength
+        function checkPasswordStrength(password) {
+            // Reset strength indicator
+            strengthBar.className = 'strength-bar';
+            strengthText.textContent = 'Password strength';
+            
+            if (password.length === 0) {
+                return;
+            }
+            
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            
+            // Character variety checks
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Update strength indicator
+            if (strength <= 2) {
+                strengthBar.className = 'strength-bar strength-weak';
+                strengthText.textContent = 'Weak password';
+            } else if (strength <= 4) {
+                strengthBar.className = 'strength-bar strength-medium';
+                strengthText.textContent = 'Medium strength password';
+            } else {
+                strengthBar.className = 'strength-bar strength-strong';
+                strengthText.textContent = 'Strong password';
+            }
+        }
+        
+        // Toggle Password Visibility
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.classList.toggle('fa-eye-slash');
+        });
+        
+        // Event Listeners for Real-time Validation
+        firstNameInput.addEventListener('input', () => {
+            if (firstNameInput.value.trim() !== '') {
+                document.getElementById('firstNameGroup').classList.remove('error');
+            }
+        });
+        
+        lastNameInput.addEventListener('input', () => {
+            if (lastNameInput.value.trim() !== '') {
+                document.getElementById('lastNameGroup').classList.remove('error');
+            }
+        });
+        
+        emailInput.addEventListener('input', () => {
+            if (validateEmail(emailInput.value)) {
+                document.getElementById('emailGroup').classList.remove('error');
+            }
+        });
+        
+        passwordInput.addEventListener('input', () => {
+            checkPasswordStrength(passwordInput.value);
+            
+            if (passwordInput.value.length >= 8) {
+                document.getElementById('passwordGroup').classList.remove('error');
+            }
+            
+            // Check if confirm password matches
+            if (confirmPasswordInput.value && passwordInput.value !== confirmPasswordInput.value) {
+                document.getElementById('confirmPasswordGroup').classList.add('error');
+            } else {
+                document.getElementById('confirmPasswordGroup').classList.remove('error');
+            }
+        });
+        
+        confirmPasswordInput.addEventListener('input', () => {
+            if (confirmPasswordInput.value === passwordInput.value) {
+                document.getElementById('confirmPasswordGroup').classList.remove('error');
+            }
+        });
+        
+        // Form Submission
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate First Name
+            if (firstNameInput.value.trim() === '') {
+                document.getElementById('firstNameGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate Last Name
+            if (lastNameInput.value.trim() === '') {
+                document.getElementById('lastNameGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate Email
+            if (!validateEmail(emailInput.value)) {
+                document.getElementById('emailGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate Password
+            if (passwordInput.value.length < 8) {
+                document.getElementById('passwordGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate Confirm Password
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                document.getElementById('confirmPasswordGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate Terms Checkbox
+            if (!document.getElementById('terms').checked) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // In a real application, you would send this data to your server
+                console.log('Signup data:', {
+                    firstName: firstNameInput.value.trim(),
+                    lastName: lastNameInput.value.trim(),
+                    email: emailInput.value,
+                    password: passwordInput.value
+                });
+                
+                // Show loading state
+                const submitBtn = signupForm.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Redirect to dashboard after successful signup
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            }
+        });
+        
+    </script>
+</body>
+</html>
+

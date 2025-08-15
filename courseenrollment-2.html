@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Enrollment | EduConnect LMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="logo.jpg" type="image/x-icon">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-menu img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .back-btn i {
+            margin-right: 5px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin: 2rem 0;
+        }
+        
+        .course-header {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .course-image {
+            flex: 1;
+            min-width: 300px;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .course-info {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .course-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-instructor {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .course-meta-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .course-meta-item i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+        
+        .course-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .course-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .stars {
+            color: var(--warning-color);
+            margin-right: 10px;
+        }
+        
+        .enrollment-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .status-not-enrolled {
+            background-color: #ffeeee;
+            color: var(--danger-color);
+        }
+        
+        .status-enrolled {
+            background-color: #eeffee;
+            color: var(--secondary-color);
+        }
+        
+        /* Course Tabs */
+        .course-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #f9f9f9;
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .about-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .about-section p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Curriculum Section */
+        .curriculum-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .module {
+            margin-bottom: 2rem;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        .module-title {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .module-content {
+            padding-left: 1.5rem;
+            display: none;
+        }
+        
+        .module-content.active {
+            display: block;
+        }
+        
+        .lesson {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .lesson-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .lesson-icon {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .lesson-duration {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Instructors Section */
+        .instructors-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .instructor-card {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .instructor-card:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .instructor-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .instructor-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .instructor-title {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .instructor-bio {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        /* Reviews Section */
+        .reviews-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .review-card {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .review-card:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-author {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .review-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .review-rating {
+            color: var(--warning-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-content {
+            color: #555;
+        }
+        
+        /* Enrollment Panel */
+        .enrollment-panel {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .enrollment-panel h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .price-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .current-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+        
+        .original-price {
+            font-size: 1.2rem;
+            color: #666;
+            text-decoration: line-through;
+        }
+        
+        .discount-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+        
+        .enrollment-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .enrollment-details-item {
+            display: flex;
+            margin-bottom: 0.8rem;
+        }
+        
+        .enrollment-details-item i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #eee;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ddd;
+        }
+        
+        .btn-success {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .money-back {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .money-back i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        /* Course Details Layout */
+        .course-details-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .course-details-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .enrollment-panel {
+                position: static;
+                order: -1;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .course-header {
+                flex-direction: column;
+            }
+            
+            .course-image {
+                min-width: 100%;
+            }
+            
+            .course-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+                padding-bottom: 5px;
+            }
+            
+            .tab {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Courses
+            </a>
+            
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="course-details-layout">
+            <!-- Main Course Content -->
+            <div class="course-main-content">
+                <!-- Course Header -->
+                <div class="course-header">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="course-info">
+                        <h1 class="course-title">Data Science Fundamentals</h1>
+                        <p class="course-instructor">Instructor: Prof. Lisa Rodriguez</p>
+                        
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.7 (1,245 reviews)</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>12,589 students enrolled</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>8 weeks (5-7 hours/week)</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-signal"></i>
+                                <span>Beginner level</span>
+                            </div>
+                        </div>
+                        
+                        <span class="enrollment-status status-not-enrolled">Not Enrolled</span>
+                    </div>
+                </div>
+                
+                <!-- Course Tabs -->
+                <div class="course-tabs">
+                    <div class="tab active" data-tab="about">About</div>
+                    <div class="tab" data-tab="curriculum">Curriculum</div>
+                    <div class="tab" data-tab="instructors">Instructors</div>
+                    <div class="tab" data-tab="reviews">Reviews</div>
+                </div>
+                
+                <!-- Tab Contents -->
+                <div class="tab-content active" id="about">
+                    <div class="about-section">
+                        <h2>About This Course</h2>
+                        <p>In the world of data space, the era of Big Data emerged when organizations are dealing with petabytes and exabytes of data. It became very tough for industries for the storage of data until 2010. Now when the popular frameworks like Hadoop and others solved the problem of storage, the focus is on processing the data. And here Data Science plays a big role. Nowadays the growth of data science has been increased in various ways and so on should be ready for the future by learning what data science is and how can we add value to it.
+                        </p>
+                        
+                        <h3>What You'll Learn</h3>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Data science is valuable because it empowers individuals and organizations to make better decisions</li>
+                            <li>solve complex problems, and drive innovation by extracting meaningful insights from data. </li>
+                            <li>data. It equips people with the skills to analyze and interpret data, a crucial skill in a world increasingly reliant on data-driven decision-making.</li>
+                            <li>making. Furthermore, data science offers a wide range of career opportunities and can be a pathway to solving some of the world's most pressing issues.</li>
+                            <li>.....</li>
+                        </ul>
+                        
+                        <h3>Requirements</h3>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>Data science requires a diverse set of skills</li>
+                            <li>including strong analytical</li>
+                            <li>A solid foundation in mathematics and computer science is also crucial. </li>
+                        </ul>
+                        
+                        <h3>Who This Course Is For</h3>
+                        <p>This course is perfect for complete beginners who want to learn web development from scratch, as well as professionals looking to refresh their skills or transition into web development.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="curriculum">
+                    <div class="curriculum-section">
+                        <h2>Course Curriculum</h2>
+                        
+                        <div class="module">
+                            <div class="module-header">
+                                <h3 class="module-title">Module 1: HTML Fundamentals</h3>
+                                <span>6 Lessons • 1h 45m</span>
+                            </div>
+                            <div class="module-content">
+                                <div class="lesson">
+                                    <div class="lesson-info">
+                                        <i class="fas fa-play-circle lesson-icon"></i>
+                                        <span>Introduction to HTML</span>
+                                    </div>
+                                    <span class="lesson-duration">15m</span>
+                                </div>
+                                <div class="lesson">
+                                    <div class="lesson-info">
+                                        <i class="fas fa-play-circle lesson-icon"></i>
+                                        <span>HTML Document Structure</span>
+                                    </div>
+                                    <span class="lesson-duration">20m</span>
+                                </div>
+                                <div class="lesson">
+                                    <div class="lesson-info">
+                                        <i class="fas fa-play-circle lesson-icon"></i>
+                                        <span>Text Elements and Headings</span>
+                                    </div>
+                                    <span class="lesson-duration">18m</span>
+                                </div>
+                                <div class="lesson">
+                                    <div class="lesson-info">
+                                        <i class="fas fa-play-circle lesson-icon"></i>
+                                        <span>Lists and Tables</span>
+                                    </div>
+                                    <span class="lesson-duration">15m</span>
+                                </div>
+                                <div class="lesson">
+                                    <div class="lesson-info">
+                                        <i class="fas fa-play-circle lesson-icon"></i>
+                                        <span>Forms and Input Elements</span>
+                                    </div>
+                                    <span class="lesson-duration">22m</span>
+                                </div>
+                                <div class="lesson">
+                                    <div class="lesson-info">
+                                        <i class="fas fa-question-circle lesson-icon"></i>
+                                        <span>Module 1 Quiz</span>
+                                    </div>
+                                    <span class="lesson-duration">15m</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="module">
+                            <div class="module-header">
+                                <h3 class="module-title">Module 2: CSS Styling</h3>
+                                <span>8 Lessons • 2h 30m</span>
+                            </div>
+                            <div class="module-content">
+                                <!-- Module content would be similar to above -->
+                            </div>
+                        </div>
+                        
+                        <div class="module">
+                            <div class="module-header">
+                                <h3 class="module-title">Module 3: JavaScript Basics</h3>
+                                <span>7 Lessons • 2h 15m</span>
+                            </div>
+                            <div class="module-content">
+                                <!-- Module content would be similar to above -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="instructors">
+                    <div class="instructors-section">
+                        <h2>Instructors</h2>
+                        
+                        <div class="instructor-card">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor" class="instructor-image">
+                            <div class="instructor-info">
+                                <h3>Dr. Michael Chen</h3>
+                                <p class="instructor-title">Professor of Computer Science</p>
+                                <p class="instructor-bio">Dr. Chen has over 15 years of experience in web development and has taught thousands of students worldwide. He specializes in front-end technologies and user experience design.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="instructor-card">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Instructor" class="instructor-image">
+                            <div class="instructor-info">
+                                <h3>Sarah Johnson</h3>
+                                <p class="instructor-title">Senior Web Developer</p>
+                                <p class="instructor-bio">Sarah is a full-stack developer with extensive industry experience. She has worked with major tech companies and brings real-world insights to the course.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="reviews">
+                    <div class="reviews-section">
+                        <h2>Student Reviews</h2>
+                        
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">James Wilson</span>
+                                <span class="review-date">2 weeks ago</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-content">
+                                <p>This course was exactly what I needed to start my web development journey. The instructors explain concepts clearly and the hands-on projects really help reinforce the learning.</p>
+                            </div>
+
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Maria Garcia</span>
+                                <span class="review-date">1 month ago</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="review-content">
+                                <p>Great course for beginners! I had zero coding experience before taking this and now I've built my first website. The only suggestion would be to add more advanced exercises.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enrollment Panel -->
+            <div class="enrollment-panel">
+                <h2>Enroll in Course</h2>
+                
+                <div class="price-container">
+                    <span class="current-price">₹2490.00</span>
+                    <span class="original-price">₹4490.00</span>
+                    <span class="discount-badge">33% OFF</span>
+                </div>
+                
+                <div class="enrollment-details">
+                    <div class="enrollment-details-item">
+                        <i class="fas fa-video"></i>
+                        <span>8 hours of on-demand video</span>
+                    </div>
+                    <div class="enrollment-details-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>12 articles and resources</span>
+                    </div>
+                    <div class="enrollment-details-item">
+                        <i class="fas fa-download"></i>
+                        <span>Downloadable code files</span>
+                    </div>
+                    <div class="enrollment-details-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Access on mobile and TV</span>
+                    </div>
+                    <div class="enrollment-details-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificate of completion</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="enrollNowBtn">Enroll Now</button>
+                <button class="btn btn-secondary">Add to Wishlist</button>
+                
+                <div class="money-back">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>30-day money-back guarantee</span>
+                </div>
+                
+                <div class="share-options">
+                    <p style="margin-bottom: 0.5rem;">Share this course:</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: #3b5998;"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" style="color: #1da1f2;"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" style="color: #0077b5;"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" style="color: #25d366;"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-links">
+                <a href="#">Help Center</a>
+                <a href="#">Contact Support</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 EduConnect LMS. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Enrollment Modal -->
+    <div class="modal" id="enrollmentModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Complete Your Enrollment</h2>
+            <form id="enrollmentForm">
+                <div class="form-group">
+                    <label for="courseName">Course</label>
+                    <input type="text" id="courseName" value="Introduction to Web Development" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" value="Sarah Johnson" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentEmail">Email</label>
+                    <input type="email" id="studentEmail" value="sarah.johnson@example.com" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="">Select payment method</option>
+                        <option value="credit_card">Credit/Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="cardDetails" style="display: none;">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <div>
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY">
+                        </div>
+                        <div>
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Payment (₹2490.00)</button>
+                </div>
+                
+                <div style="text-align: center; font-size: 0.9rem; color: #666;">
+                    <p>By completing your purchase, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-modal">&times;</span>
+            <div style="font-size: 5rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Enrollment Successful!</h2>
+            <p style="margin-bottom: 2rem;">You are now enrolled in "Introduction to Web Development".</p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="my-courses.html" class="btn btn-success" style="flex: 1;">Go to My Courses</a>
+                <a href="course-content.html" class="btn btn-primary" style="flex: 1;">Start Learning Now</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab Switching
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Module Accordion
+        const moduleHeaders = document.querySelectorAll('.module-header');
+        
+        moduleHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                content.classList.toggle('active');
+            });
+        });
+        
+        // Enrollment Modal
+        const enrollNowBtn = document.getElementById('enrollNowBtn');
+        const enrollmentModal = document.getElementById('enrollmentModal');
+        const closeEnrollmentModal = enrollmentModal.querySelector('.close-modal');
+        const paymentMethod = document.getElementById('paymentMethod');
+        const cardDetails = document.getElementById('cardDetails');
+        
+        enrollNowBtn.addEventListener('click', () => {
+            enrollmentModal.style.display = 'flex';
+        });
+        
+        closeEnrollmentModal.addEventListener('click', () => {
+            enrollmentModal.style.display = 'none';
+        });
+        
+        paymentMethod.addEventListener('change', (e) => {
+            if (e.target.value === 'credit_card') {
+                cardDetails.style.display = 'block';
+            } else {
+                cardDetails.style.display = 'none';
+            }
+        });
+        
+        // Form Submission
+        const enrollmentForm = document.getElementById('enrollmentForm');
+        const successModal = document.getElementById('successModal');
+        const closeSuccessModal = successModal.querySelector('.close-modal');
+        
+        enrollmentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            if (!paymentMethod.value) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            if (paymentMethod.value === 'credit_card') {
+                if (!document.getElementById('cardNumber').value || 
+                    !document.getElementById('expiryDate').value || 
+                    !document.getElementById('cvv').value) {
+                    alert('Please enter all card details');
+                    return;
+                }
+            }
+            
+            // In a real app, you would process payment here
+            
+            // Show success modal
+            enrollmentModal.style.display = 'none';
+            successModal.style.display = 'flex';
+            
+            // Update enrollment status on page
+            document.querySelector('.enrollment-status').className = 'enrollment-status status-enrolled';
+            document.querySelector('.enrollment-status').textContent = 'Enrolled';
+            
+            // Change enroll button to "Go to Course"
+            enrollNowBtn.className = 'btn btn-success';
+            enrollNowBtn.textContent = 'Go to Course';
+            enrollNowBtn.id = 'goToCourseBtn';
+            
+            // Add click handler for the new button
+            document.getElementById('goToCourseBtn').addEventListener('click', () => {
+                window.location.href = 'course-content.html';
+            });
+        });
+        
+        closeSuccessModal.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === enrollmentModal) {
+                enrollmentModal.style.display = 'none';
+            }
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
